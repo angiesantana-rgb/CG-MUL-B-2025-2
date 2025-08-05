@@ -189,7 +189,7 @@
                     <input type="number" id="cylindricalTheta" name="theta" value="45" step="0.1" required>
                 </div>
                 <div class="form-group">
-                    <label for="cylindricalZ">Altura (z):</label>
+                    <label for="cylindricalZ">Profundidad (z):</label>
                     <input type="number" id="cylindricalZ" name="z" value="30" step="0.1" required>
                 </div>
                 <button type="submit">Generar Gráfico 3D</button>
@@ -296,7 +296,7 @@
                             if (Array.isArray(obj.material)) {
                                 obj.material.forEach(m => m.dispose());
                             } else {
-                                m.dispose();
+                                obj.material.dispose();
                             }
                          }
                     }
@@ -453,6 +453,7 @@
 
             // Inicializar Three.js al cargar la página
             initThreeJs();
+            // Manejador de eventos para el formulario de Coordenadas Cilíndricas
 
             // Manejador de eventos para el formulario de Coordenadas Cilíndricas
             document.getElementById('cylindricalForm').addEventListener('submit', (event) => {
@@ -472,3 +473,4 @@
     </script>
 </body>
 </html>
+            
